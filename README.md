@@ -1,32 +1,56 @@
-# djangoCRM
+# Django CRM
 
-# Local Environment
+A customer relationship management (CRM) demo built with Django — accounts, customers, and order/status tracking, based on the classic Django CRM tutorial structure.
 
-# Install
-1 Create Virtual environment
+## Features
 
- virtualenv venv
- 
- Or
- 
- pipenv shell
- 
-2 Active Virtualenv
+- User registration and login (`accounts` app)
+- Customer and user pages
+- Order/product status views
+- Django admin panel
+- Heroku-ready: `Procfile`, `runtime.txt`, and pinned `requirements.txt` included
 
- source venv/bin/active
-pipenv shell auto active
+## Tech
 
-3 Clone the repository and install the packages in the virtual enviroment:
+Python · Django · SQLite · HTML templates + static CSS
 
- pip install -r requirements.txt
+## Run locally
 
-# Run
+With Pipenv (as in the original setup):
 
-1. With the venv active it, execute: 
- python manage.py collectstatic
+```bash
+pipenv install
+pipenv shell
+```
 
-2. Create initial database:
- python manage.py migrate
- 
-3. Runs server:
- python manage.py runserver
+Or with pip:
+
+```bash
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Then:
+
+```bash
+python manage.py migrate
+python manage.py runserver      # http://127.0.0.1:8000/
+```
+
+Optional: `python manage.py createsuperuser` for `/admin/`, and `python manage.py collectstatic` before deploying.
+
+## Project structure
+
+```
+crm1/       Project settings and root URLs
+accounts/   Registration, login, user and status pages
+static/     CSS and images
+templates/  (via app templates)
+db.sqlite3  Local SQLite database
+Procfile / runtime.txt   Heroku deployment config
+```
+
+## License
+
+Personal project — all rights reserved.
